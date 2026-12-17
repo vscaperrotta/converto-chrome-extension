@@ -34,6 +34,10 @@ import BaseUnits from './components/BaseUnits';
 import Accordion from './components/Accordion';
 import messages from './modules/messages';
 
+function formatConversion(value) {
+  return value.toFixed(3).replace(/(\.\d*?[1-9])0+$|\.0+$/, '$1');
+}
+
 /**
  * Main React component that handles multiple unit conversions and
  * allows customization of the base values (1rem, 1em, container width, base unit).
@@ -90,7 +94,7 @@ export default function App() {
         baseUnit
       });
       // Round to a maximum of 3 decimals
-      setValue2(converted.toFixed(3));
+      setValue2(formatConversion(converted));
     } else {
       setValue2('');
     }
@@ -114,7 +118,7 @@ export default function App() {
         baseUnit
       });
       // Round to a maximum of 3 decimals
-      setValue1(converted.toFixed(3));
+      setValue1(formatConversion(converted));
     } else {
       setValue1('');
     }

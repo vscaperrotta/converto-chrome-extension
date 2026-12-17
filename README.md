@@ -28,17 +28,17 @@
    ```bash
    git clone https://github.com/vscaperrotta/converto-chrome-extension
    ```
-2. Install dependencies with Yarn:
+2. Install dependencies with npm:
    ```bash
-   yarn install
+   npm install
    ```
 3. Start the development environment:
    ```bash
-   yarn dev
+   npm run dev
    ```
 4. Create a production build:
    ```bash
-   yarn build
+   npm run build
    ```
 5. Load the extension in Chrome:
    - Go to `chrome://extensions/`
@@ -49,25 +49,22 @@
 
 ### Available Scripts
 
-Scripts can be run using Yarn:
+Scripts can be run using npm:
 
 - **Development**:
   ```bash
-  yarn dev
+  npm run dev
   ```
   Starts the development environment with Vite.
 
 - **Build**:
   ```bash
-  yarn build
+  npm run build
   ```
   Generates the production build.
 
-- **Clear**:
-  ```bash
-  yarn clear
-  ```
-  Clean local dist folder.
+- **Periodic build**: `npm run build:watch` runs a full build immediately and again every minute. Stop it with `Ctrl+C` and reload the extension in Chrome after each build.
+- **ZIP**: `npm run zip` creates a fresh build and packages `dist/` as `units-converter-chrome-extension.zip`.
 
 ---
 
@@ -83,17 +80,16 @@ Scripts can be run using Yarn:
 
 ### Main Dependencies
 
-- **React** (`^19.0.0`) and **React DOM** (`^19.0.0`) for UI management.
-- **Sass** (`^1.83.4`) for advanced styling.
-- **webextension-polyfill** (`^0.12.0`) for cross-browser compatibility.
-- **vite-plugin-static-copy** (`^2.2.0`) to manage static files.
+- **React** and **React DOM** for UI management.
+- **Vite** for development and production builds.
+- **Sass** for styling.
 
 ---
 
 ### Requirements
 
-- **Node.js**: >= 20.18.x
-- **Package Manager**: Yarn (v4.5.0)
+- **Node.js**: 24.x
+- **Package Manager**: npm
 
 ---
 
