@@ -1,38 +1,17 @@
-import fs from 'fs';
+import { createWriteStream } from 'node:fs';
+import { readFile, access } from 'node:fs/promises';
+import { pipeline } from 'node:stream/promises';
 import { ZipArchive } from 'archiver';
-import { createRequire } from 'module';
 
-const require = createRequire(import.meta.url);
-const pkg = require('../package.json');
+const pkg = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
+const outputPath = `${pkg.name}.zip`;
+await access('dist/manifest.json');
 
-const folderPath = 'dist';
-const outPath = `${pkg.name}.zip`;
-
-async function zipDist() {
-  try {
-    fs.accessSync(`${folderPath}/manifest.json`);
-    console.log(`ZIP the folder "${folderPath}" into "${outPath}"...`);
-
-    const output = fs.createWriteStream(outPath);
-    const archive = new ZipArchive({ zlib: { level: 9 } });
-
-    archive.on('warning', (err) => { throw err; });
-    archive.on('error', (err) => { throw err; });
-    output.on('error', (err) => { throw err; });
-    output.on('close', () => {
-      console.log(`ZIP created: ${outPath} (${archive.pointer()} bytes)`);
-    });
-
-    archive.pipe(output);
-    archive.directory(folderPath, false, (entry) =>
-      entry.name.split('/').pop() === '.DS_Store' ? false : entry
-    );
-
-    await archive.finalize();
-  } catch (error) {
-    console.error(`Error during the ZIP creation: ${error}`);
-    process.exit(1);
-  }
-}
-
-zipDist();
+const archive = new ZipArchive({ zlib: { level: 9 } });
+archive.on('warning', (error) => archive.destroy(error));
+const output = createWriteStream(outputPath);
+archive.directory('dist', false, (entry) =>
+  entry.name.split('/').pop() === '.DS_Store' ? false : entry
+);
+await Promise.all([pipeline(archive, output), archive.finalize()]);
+console.log(`ZIP created: ${outputPath} (${archive.pointer()} bytes)`);

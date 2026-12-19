@@ -17,7 +17,8 @@
 
 ### Key Features
 
-- **Popup**: Allows you to conert rem to px, nd vice versa, em to rem, px and points.
+- **Popup**: Convert between pixels, rem, em, percentages, and base units. Choose units independently or use the conversion shortcuts, edit either value, and copy the result.
+- **Conversion settings**: Customize the rem and em sizes, container width, and base unit. Changes update the conversion immediately and are saved locally; use Reset to restore the defaults.
 - No login, cookies, or any user data require.
 
 ---
@@ -61,10 +62,12 @@ Scripts can be run using npm:
   ```bash
   npm run build
   ```
-  Generates the production build.
+  Generates the production build, manifest, and ZIP archive.
 
+- **Lint**: `npm run lint` checks the source with ESLint.
+- **Preview**: `npm run preview` serves the production build locally.
 - **Periodic build**: `npm run build:watch` runs a full build immediately and again every minute. Stop it with `Ctrl+C` and reload the extension in Chrome after each build.
-- **ZIP**: `npm run zip` creates a fresh build and packages `dist/` as `units-converter-chrome-extension.zip`.
+- **ZIP**: `npm run zip` runs the full build and creates the ZIP archive.
 
 ---
 
@@ -88,8 +91,8 @@ Scripts can be run using npm:
 
 ### Requirements
 
-- **Node.js**: 24.x
-- **Package Manager**: npm
+- **Node.js**: >= 24.24.0 (the version in `.nvmrc`)
+- **Package Manager**: npm (11.21.3)
 
 ---
 
@@ -115,9 +118,4 @@ Contributions, bug reports, and suggestions are welcome! Open an issue or submit
 
 Refer to the [PRIVACY.md](PRIVACY.md) file for details on the privacy policy.
 
----
-
-### Roadmap
-
-Check the [TODO.md](TODO.md) file for a list of planned features and tasks.
 
