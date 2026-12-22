@@ -9,6 +9,12 @@
 
   --global-background: linear-gradient(#fff, #eee);
   --global-color: #333;
+  --divider-color: #bdbdbd;
+  --field-color: #333;
+  --select-menu-background: #fff;
+  --select-option-color: #333;
+  --select-option-hover: #eee;
+  --select-option-active-hover: #111;
 
   --primary-color: #bc246b;
   --secondary-color: #ffb2d1;
@@ -46,6 +52,7 @@
   :root {
     --global-background: linear-gradient(#333, #111);
     --global-color: #eee;
+    --field-color: #eee;
 
     --primary-color: #31FCA8;
     --secondary-color: #2CC5DD;
