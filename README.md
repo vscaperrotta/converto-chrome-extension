@@ -1,21 +1,20 @@
 
-<h3 align='center'>コンヴェルト - Converto</h3>
-<p align='center'>Chrome Extension</p>
-
-<br />
+<h3 align='center'>Converto - コンヴェルト</h3>
 <br />
 <div align='center'>
-   <img src='./assets/icon.png' width='64' />
+   <img src='./public/icons/icon128.png' width='48' />
 </div>
-<br />
-<br />
 <br />
 
 **Converto** is a Google Chrome extension for serv to devs a few functionalities to fast calc rem/px/em/point units.
 
-![Converto Screenshot](assets/screenshot.jpg)
+![Converto in the browser](assets/01-conversion.png)
+
+[Chrome Web Store images](assets/)
 
 ### Key Features
+
+- **Appearance**: The interface follows the system light or dark theme.
 
 - **Popup**: Convert between pixels, rem, em, percentages, and base units. Choose units independently or use the conversion shortcuts, edit either value, and copy the result.
 - **Conversion settings**: Customize the rem and em sizes, container width, and base unit. Changes update the conversion immediately and are saved locally; use Reset to restore the defaults.
@@ -118,4 +117,8 @@ Contributions, bug reports, and suggestions are welcome! Open an issue or submit
 
 Refer to the [PRIVACY.md](PRIVACY.md) file for details on the privacy policy.
 
+---
 
+### Roadmap
+
+Check [TODO.md](TODO.md) for open items and ideas.

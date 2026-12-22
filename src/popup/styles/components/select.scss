@@ -30,7 +30,7 @@
       right: .4rem;
       top: 50%;
       transform: translateY(-50%) rotate(0);
-      stroke: var(--primary-color);
+      color: var(--primary-color);
     }
 
     &.open {
@@ -42,7 +42,7 @@
   }
 
   .select__menu {
-    background-color: #fff;
+    background-color: var(--select-menu-background);
     border-radius: .25rem;
     border: 0;
     box-shadow: 0 .25rem .5rem rgba(0, 0, 0, .2);
@@ -58,11 +58,11 @@
   .select__option {
     padding: 8px 12px;
     font-size: 16px;
-    color: #333;
+    color: var(--select-option-color);
     cursor: pointer;
 
     &:hover {
-      background-color: #eee;
+      background-color: var(--select-option-hover);
     }
 
     &.selected {
@@ -71,7 +71,7 @@
       font-weight: 600;
 
       &:hover {
-        background-color: #111;
+        background-color: var(--select-option-active-hover);
       }
     }
   }

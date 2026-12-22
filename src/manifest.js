@@ -11,12 +11,13 @@ export async function getManifest() {
     description: pkg.description,
     action: {
       default_popup: "src/popup/index.html",
-      default_icon: "icon.png"
+      default_icon: { 16: "icons/icon16.png", 32: "icons/icon32.png", 48: "icons/icon48.png", 128: "icons/icon128.png" }
     },
     icons: {
-      16: "icon.png",
-      48: "icon.png",
-      128: "icon.png"
+      16: "icons/icon16.png",
+      32: "icons/icon32.png",
+      48: "icons/icon48.png",
+      128: "icons/icon128.png"
     },
   }
 

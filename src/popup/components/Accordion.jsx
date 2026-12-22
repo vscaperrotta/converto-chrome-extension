@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ChevronDown } from 'react-feather';
+import { ChevronDown } from '@coolicons/react';
 
 function Accordion({
   label = '',
