@@ -2,7 +2,7 @@
   "name": "units-converter-chrome-extension",
   "displayName": "Converto - コンヴェルト",
   "description": "Converto [コンヴェルト] helps web developers convert CSS units",
-  "version": "0.1.4",
+  "version": "1.0.0",
   "private": true,
   "author": "Vittorio Scaperrotta",
   "license": "MIT",
